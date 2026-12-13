@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT_DIR = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const API_PORT = process.env.PORT ?? '3000';
 const API_HOST = process.env.HOST ?? '127.0.0.1';
+const WEB_PORT = process.env.WEB_PORT ?? '5173';
 
 function runStep(label, args) {
   return new Promise((resolve, reject) => {
@@ -39,7 +40,7 @@ async function main() {
   console.log('\n============================================================');
   console.log(' AutoCare Preventivo — Modo Demo en Vivo');
   console.log(`  API REST : http://${API_HOST}:${API_PORT}/api/v1/health`);
-  console.log('  Frontend : http://127.0.0.1:5173');
+  console.log(`  Frontend : http://127.0.0.1:${WEB_PORT}`);
   console.log('  Demo User: isabella@autocare.local / AutoCare2026!');
   console.log('============================================================\n');
 
@@ -58,14 +59,18 @@ async function main() {
   );
 
   const viteBin = path.join(ROOT_DIR, 'node_modules', 'vite', 'bin', 'vite.js');
-  const webProc = spawn(process.execPath, [viteBin, '--host', '127.0.0.1', '--port', '5173'], {
-    cwd: ROOT_DIR,
-    stdio: 'inherit',
-    env: {
-      ...process.env,
-      API_PROXY_TARGET: `http://${API_HOST}:${API_PORT}`,
+  const webProc = spawn(
+    process.execPath,
+    [viteBin, '--host', '127.0.0.1', '--port', WEB_PORT, '--bypass-lock'],
+    {
+      cwd: ROOT_DIR,
+      stdio: 'inherit',
+      env: {
+        ...process.env,
+        API_PROXY_TARGET: `http://${API_HOST}:${API_PORT}`,
+      },
     },
-  });
+  );
 
   let shuttingDown = false;
   const shutdown = (signal) => {
