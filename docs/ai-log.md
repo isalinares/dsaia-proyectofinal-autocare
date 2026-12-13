@@ -42,3 +42,11 @@ Isabella Linares asumió el rol de **Directora de Proyecto / Product Lead**, def
 5. **Defensa por Capas contra Prompt Injection (Lab 11):** `src/api/domain/prompt-guard.ts` con detección bilingüe ES/EN, delimitación `<untrusted_user_query>`, aislamiento de privilegios y validación estricta de salida.
 6. **Protocolo MCP y LLMs Locales/Nube (Labs Local/Cloud & Lab 16):** Servidor MCP real en `src/mcp/server.ts` (`@modelcontextprotocol/sdk`) e integración opcional con **Ollama** local con fallback determinístico.
 7. **Pruebas Automatizadas & CI/CD (Lab 16 & DevOps):** Vitest (unit, integration, web) + Playwright Chromium E2E + GitHub Actions.
+
+---
+
+## 4. Trazabilidad en GitHub (`isalinares/dsaia-proyectofinal-autocare`)
+
+- **Repositorio:** `https://github.com/isalinares/dsaia-proyectofinal-autocare`
+- **Issues registrados y cerrados:** `#1` (ODD/SDD), `#2` (Backend/DB/MCP), `#3` (Frontend/PWA), `#4` (QA/Security/CI), `#5` (Release & Guía de Presentación)
+- **Ramas por agente:** `docs/sdd-specs`, `feat/backend-core-mcp`, `feat/frontend-pwa-dashboards`, `test/qa-ci-e2e`, `fix/e2e-proxy-odometer`, integradas hacia `develop` y `main` (tag `v1.0.0`).
