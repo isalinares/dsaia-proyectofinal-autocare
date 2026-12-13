@@ -1,0 +1,56 @@
+{
+  "name": "autocare-preventivo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AutoCare Preventivo: Plataforma web PWA de mantenimiento vehicular preventivo basado en kilometraje, fechas y analítica de costos.",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev:api": "node --env-file-if-exists=.env src/api/server.ts",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "db:migrate": "node --env-file-if-exists=.env src/api/migrate-cli.ts",
+    "db:seed": "node --env-file-if-exists=.env src/api/seed-cli.ts",
+    "mcp:start": "node --env-file-if-exists=.env src/mcp/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:web": "vitest run --project web",
+    "test:e2e": "playwright test",
+    "demo": "node --env-file-if-exists=.env scripts/start-demo.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.15",
+    "@fastify/cookie": "^11.1.5",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@node-rs/argon2": "^2.2.2",
+    "fastify": "^5.12.8",
+    "lucide-react": "^0.577.0",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.8.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@tailwindcss/vite": "^4.2.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/node": "^24.19.2",
+    "@types/pdfkit": "^0.17.4",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "jsdom": "^31.0.0",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}
