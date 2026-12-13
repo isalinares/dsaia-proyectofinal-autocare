@@ -26,8 +26,11 @@ export function OdometerQuickCard({ vehicle, onRecordOdometer }: OdometerQuickCa
     setIsCorrection(false);
     setCorrectionReason('');
     setError(null);
-    setSuccessMsg(null);
   }, [vehicle.id, vehicle.current_odometer_km]);
+
+  useEffect(() => {
+    setSuccessMsg(null);
+  }, [vehicle.id]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
